@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>听鲸邮局 · 风屿群岛</title>
+<style>
+  :root {
+    --ink: #254836;
+    --paper: #fffaf0;
+    --jade: #1f5c4f;
+    --brown: #8d5d31;
+    --line: #886d4429;
+    --shadow: 0 4px 22px #3c1e162f;
+    --song: "Songti SC",STSong,"Noto Serif CJK SC",serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #world,
+  #eyepiece,
+  #veil,
+  #dots,
+  #modal,
+  #boot {
+    inset: 0;
+  }
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    margin: 0;
+    background: #f5e9d2;
+    color: var(--ink);
+    user-select: none;
+    font:
+      14px/1.55 -apple-system,
+      "PingFang SC",
+      "Microsoft Yahei",
+      sans-serif;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #world {
+    width: 100vw;
+    height: 100dvh;
+    cursor: grab;
+    touch-action: none;
+  }
+  #world:active {
+    cursor: grabbing;
+  }
+  #eyepiece,
+  header,
+  footer,
+  .brand,
+  #veil,
+  #dots,
+  .hot span,
+  #toast,
+  #visit,
+  #pin,
+  #hint,
+  #chart i {
+    pointer-events: none;
+  }
+  #eyepiece {
+    display: none;
+    z-index: 1;
+    background: radial-gradient(
+      ellipse 64% 67% at center,
+      transparent 64%,
+      #0c242923 74%,
+      #0c242964 88%,
+      #0c171df2 100%
+    );
+  }
+  body.looking #eyepiece {
+    display: block;
+  }
+  body.looking .ui:not(#eyepiece) {
+    z-index: 2;
+  }
+  button {
+    position: relative;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    letter-spacing: 0.04em;
+    touch-action: manipulation;
+  }
+  button:focus-visible {
+    outline: 3px solid #c68744;
+    outline-offset: 4px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  html,
+  body,
+  #world,
+  body > .ui,
+  #visit,
+  #toast,
+  #modal,
+  #restore,
+  #boot {
+    position: fixed;
+  }
+  header,
+  footer,
+  .row,
+  .tools,
+  .brand,
+  .controls,
+  .pill,
+  .keys,
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tools,
+  .row,
+  .controls,
+  .keys {
+    gap: 10px;
+  }
+  header,
+  footer {
+    left: 3.35vw;
+    right: 3.35vw;
+  }
+  header {
+    top: 4.2vh;
+  }
+  footer {
+    bottom: 4vh;
+  }
+  header > *,
+  footer > * {
+    pointer-events: auto;
+  }
+  .brand {
+    color: #fffef4;
+    text-shadow:
+      0 2px 7px #352211ad,
+      0 0 20px #3e2c2480;
+    gap: 14px;
+  }
+  h1 {
+    font: bold clamp(26px, 2.65vw, 45px) / 1.12 var(--song);
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+  .brand span {
+    border-left: 1px solid #ffffffa6;
+    padding-left: 15px;
+    font: 15px var(--song);
+    letter-spacing: 0.23em;
+  }
+  .pill,
+  .icon,
+  #times,
+  #toast,
+  #hint,
+  #mini {
+    box-shadow: var(--shadow);
+  }
+  .pill,
+  .icon {
+    background: #fffbf1ed;
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffffe0;
+    border-radius: 40px;
+    height: 42px;
+    padding: 0 18px;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition:
+      background 0.18s,
+      transform 0.18s;
+  }
+  .pill:hover,
+  .icon:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+  .pill.solid {
+    color: white;
+    background: var(--jade);
+    border-color: #ffffff0f;
+  }
+  .pill.solid:hover {
+    background: #164c43;
+  }
+  .pill.warm {
+    color: #875729;
+    background: #fcf2e0;
+  }
+  .icon {
+    width: 42px;
+    justify-content: center;
+    padding: 0;
+    font: 18px Arial;
+  }
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: none;
+    flex: none;
+  }
+  #times,
+  .hot,
+  .hot:before,
+  .hot:after,
+  .hot span,
+  #close,
+  #chart i,
+  .balcony {
+    position: absolute;
+  }
+  #times {
+    top: calc(100% + 9px);
+    left: 0;
+    background: #fffcf2f7;
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 7px;
+    width: 125px;
+  }
+  #times button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 11px;
+    border-radius: 13px;
+    width: 100%;
+  }
+  #times button:hover,
+  #times button.active {
+    background: #e9ecdc;
+  }
+  .dot {
+    display: block;
+    border-radius: 100%;
+    height: 11px;
+    width: 11px;
+    background: #efa83c;
+  }
+  .keys {
+    gap: 17px;
+    padding: 11px 18px;
+    background: #2a1d134f;
+    color: white;
+    box-shadow: 0 2px 10px #3c1e1618;
+    border: 1px solid #fff4;
+    border-radius: 30px;
+    backdrop-filter: blur(11px);
+    font-size: 12px;
+  }
+  kbd {
+    font:
+      11px/1.2 Menlo,
+      monospace;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 2px 5px;
+    color: inherit;
+  }
+  #veil {
+    background: linear-gradient(#39220d2c, transparent 13%, transparent 82%, #24170e29);
+  }
+  #dots {
+    overflow: hidden;
+  }
+  .hot {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    color: #563e24;
+  }
+  .hot:before,
+  .hot:after {
+    content: "";
+    border-radius: 50%;
+    box-shadow: 0 1px 5px #3b2a1985;
+  }
+  .hot:before {
+    width: 17px;
+    height: 17px;
+    border: 1px solid #fffef3;
+    background: #1f281d2b;
+    transition: 0.27s;
+  }
+  .hot:after {
+    width: 4px;
+    height: 4px;
+    background: white;
+  }
+  .hot span {
+    bottom: calc(100% + 2px);
+    background: #fffaf2f5;
+    box-shadow: 0 2px 8px #48331f45;
+    white-space: nowrap;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 30px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: 0.18s;
+  }
+  .hot:hover span,
+  .hot:focus-visible span,
+  .hot.near span {
+    opacity: 1;
+    transform: none;
+  }
+  .hot:hover:before,
+  .hot:focus-visible:before,
+  .hot.near:before {
+    width: 24px;
+    height: 24px;
+    background: #19443991;
+  }
+  #toast,
+  #visit,
+  #pin,
+  #hint {
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 40px;
+    max-width: 92vw;
+    text-align: center;
+  }
+  #toast,
+  #hint {
+    bottom: 13vh;
+    background: #1b382fe8;
+    color: #fff9e8;
+    padding: 11px 21px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  #visit {
+    width: max-content;
+    white-space: nowrap;
+    top: 16vh;
+    color: #fffcf1;
+    font: 600 36px var(--song);
+    letter-spacing: 0.22em;
+    text-shadow: 0 2px 8px #0009;
+  }
+  #pin {
+    top: 5vh;
+    color: white;
+    background: #1b382f99;
+    padding: 8px 18px;
+  }
+  #cabin {
+    bottom: calc(13vh + 54px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #184638ea;
+    color: #fff9e5;
+    font-family: inherit;
+  }
+  #hint {
+    background: #fffaf1ef;
+    color: var(--ink);
+    pointer-events: auto;
+  }
+  #modal {
+    background: #19282350;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    padding: 16px;
+    z-index: 6;
+  }
+  .sheet {
+    position: relative;
+    background: linear-gradient(130deg, #fffdf5, #f9f4e7);
+    border: 1px solid white;
+    box-shadow:
+      0 25px 70px #152d2840,
+      0 0 0 4px #fffbf377;
+    border-radius: 24px;
+    padding: 29px;
+    width: min(480px, 94vw);
+    max-height: 91dvh;
+    overflow: auto;
+    touch-action: pan-y;
+  }
+  .sheet.map {
+    width: min(1050px, 95vw);
+    padding: 24px;
+  }
+  .sheet h2 {
+    font: 600 26px var(--song);
+    letter-spacing: 0.05em;
+    margin: 0 0 16px;
+  }
+  .sheet p {
+    line-height: 1.95;
+    letter-spacing: 0.04em;
+    margin: 15px 0;
+    color: #4f564b;
+  }
+  .sheet small {
+    color: var(--brown);
+    letter-spacing: 0.18em;
+    display: block;
+    margin: 0 0 14px;
+    font-size: 12px;
+  }
+  #close {
+    right: 16px;
+    top: 12px;
+    box-shadow: none;
+    background: transparent;
+    border-color: var(--line);
+    z-index: 3;
+    width: 35px;
+    height: 35px;
+  }
+  #close:hover {
+    background: #ede5d4;
+  }
+  .sheet .letter {
+    font: 17px/2.1 var(--song);
+    white-space: pre-line;
+  }
+  .sheet .row {
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+  #chart {
+    position: relative;
+    flex: 1;
+    align-self: center;
+    max-width: 100%;
+  }
+  #chart canvas {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+    cursor: crosshair;
+  }
+  #chart i {
+    width: 14px;
+    height: 14px;
+    background: #c65030;
+    border: 3px solid #fff9ed;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 6px #da4e2f55;
+  }
+  .mapflex {
+    display: flex;
+    gap: 21px;
+  }
+  .mapflex > div:nth-child(2) {
+    width: 270px;
+    max-width: 100%;
+  }
+  .steps {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    align-content: start;
+  }
+  .steps button {
+    background: #d5d4ba4d;
+    border: 1px solid #cab79359;
+    min-height: 39px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+  .steps button:hover {
+    background: #e6dcc4;
+  }
+  .steps button.visited {
+    color: #fcf6e6;
+    background: var(--jade);
+  }
+  .map p {
+    font-size: 12px;
+    margin: 5px 0 0;
+  }
+  #art {
+    display: block;
+    margin: 0 auto 20px;
+    width: 100%;
+    border-radius: 8px;
+  }
+  #touch {
+    display: none;
+  }
+  #mini {
+    bottom: 12vh;
+    left: 3.4vw;
+    width: 109px;
+    height: 109px;
+    border-radius: 50%;
+    border: 2px solid #fffbeecc;
+    overflow: hidden;
+    background: #9bcdd2;
+  }
+  #radar {
+    width: 100%;
+    height: 100%;
+  }
+  body.clean #toast,
+  body.clean #visit,
+  body.clean .ui {
+    display: none !important;
+  }
+  body.clean #world {
+    cursor: none;
+  }
+  #restore {
+    opacity: 0;
+    right: 24px;
+    top: 20px;
+    display: none;
+  }
+  body.clean #restore {
+    display: flex;
+  }
+  body.clean #restore:hover,
+  body.clean #restore:focus-visible {
+    opacity: 1;
+  }
+  #boot {
+    z-index: 22;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    font: 600 24px var(--song);
+    letter-spacing: 0.27em;
+    color: #234e49;
+    background: radial-gradient(ellipse at 50% 42%, #fffcf1, #f6ecda 66%, #eee0c5);
+  }
+  #boot svg {
+    display: block;
+    width: 162px;
+    height: auto;
+    margin: 0 auto 18px;
+  }
+  #boot .ripple {
+    animation: sway 2.7s ease-in-out infinite;
+  }
+  #boot .whale {
+    animation: rise 3s ease-in-out infinite;
+    transform-origin: 50% 50%;
+  }
+  #boot small {
+    font: 11px Georgia;
+    letter-spacing: 0.33em;
+    color: #936939;
+    margin-top: 10px;
+  }
+  #boot span {
+    font: 13px var(--song);
+    letter-spacing: 0.12em;
+    margin-top: 22px;
+    color: #926738;
+  }
+  #boot .loadline {
+    width: 138px;
+    height: 2px;
+    background: #d2c6a482;
+    overflow: hidden;
+    display: block;
+    border-radius: 10px;
+    margin: 19px 0 -7px;
+  }
+  #boot .loadline:before {
+    background: #b79051;
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transform: scaleX(var(--loaded, 0));
+    transition: transform 0.24s ease-out;
+  }
+  @keyframes sway {
+    50% {
+      transform: translateX(-3px);
+    }
+  }
+  @keyframes rise {
+    50% {
+      transform: translateY(-4px) rotate(3deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #boot *,
+    #boot .loadline:before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media (max-width: 940px) {
+    .brand span,
+    .keysoft {
+      display: none;
+    }
+    .pill {
+      padding: 0 13px;
+    }
+    .tools,
+    .controls {
+      gap: 6px;
+    }
+    .keys {
+      gap: 10px;
+    }
+  }
+  @media (pointer: coarse), (max-width: 720px) {
+    header {
+      top: max(16px, env(safe-area-inset-top));
+    }
+    footer {
+      bottom: 15px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    .brand span,
+    .keys,
+    .desktop {
+      display: none;
+    }
+    .tools {
+      gap: 5px;
+    }
+    .pill,
+    .icon {
+      font-size: 12px;
+      height: 36px;
+      gap: 6px;
+    }
+    .icon {
+      width: 36px;
+    }
+    .pill {
+      padding: 0 11px;
+    }
+    #touch {
+      display: block;
+      inset: 0;
+      pointer-events: none;
+    }
+    #touch > * {
+      pointer-events: auto;
+    }
+    #joy {
+      position: absolute;
+      bottom: 77px;
+      left: 22px;
+      border: 1px solid #fffc;
+      background: #304c3d38;
+      border-radius: 50%;
+      width: 106px;
+      height: 106px;
+      display: grid;
+      place-items: center;
+      touch-action: none;
+      backdrop-filter: blur(3px);
+    }
+    #joy b {
+      background: #fff8e9da;
+      width: 47px;
+      height: 47px;
+      border-radius: 50%;
+      box-shadow: 0 1px 5px #3b241833;
+    }
+    #move {
+      position: absolute;
+      bottom: 78px;
+      right: 21px;
+      display: grid;
+      gap: 8px;
+    }
+    #move #plus.through {
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--jade);
+      color: var(--paper);
+    }
+    #move button {
+      width: 47px;
+      height: 47px;
+      box-shadow: 0 2px 10px #0002;
+      touch-action: none;
+      font-size: 15px;
+    }
+    #mini {
+      width: 72px;
+      height: 72px;
+      bottom: auto;
+      top: 77px;
+      left: 16px;
+    }
+    #pin {
+      top: max(66px, calc(env(safe-area-inset-top) + 48px));
+      font-size: 12px;
+      padding: 7px 11px;
+    }
+    #cabin {
+      bottom: calc(max(26vh, 157px) + 48px);
+    }
+    #toast,
+    #hint {
+      bottom: max(26vh, 157px);
+      font-size: 12px;
+      white-space: normal;
+      width: max-content;
+      max-width: 86vw;
+    }
+    #visit {
+      font-size: clamp(16px, 5.25vw, 24px);
+      letter-spacing: 0.135em;
+      top: max(21vh, 123px);
+    }
+    .mapflex {
+      display: block;
+    }
+    .mapflex > div:nth-child(2) {
+      width: 100%;
+    }
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      margin-top: 13px;
+    }
+    .sheet.map {
+      padding: 16px;
+    }
+    .steps button {
+      min-height: 33px;
+      font-size: 12px;
+    }
+    .sheet h2 {
+      font-size: 23px;
+    }
+    .sheet p {
+      font-size: 13px;
+    }
+    .sheet {
+      padding: 24px;
+    }
+    #restore {
+      opacity: 0.45;
+    }
+    .hot span {
+      font-size: 11px;
+    }
+    body.clean #restore {
+      opacity: 0.32;
+    }
+  }
+  @media (max-width: 480px) {
+    header,
+    footer {
+      max-width: 94vw;
+    }
+    .tools {
+      flex: none;
+    }
+    #joy {
+      width: 92px;
+      height: 92px;
+      bottom: 69px;
+    }
+    #move {
+      bottom: 69px;
+    }
+    #joy b {
+      width: 42px;
+      height: 42px;
+    }
+    h1 {
+      font-size: 20px;
+    }
+    .tools {
+      gap: 4px;
+    }
+    .pill {
+      padding: 0 9px;
+    }
+    .icon {
+      width: 32px;
+      height: 32px;
+    }
+    #timeBtn .arr {
+      display: none;
+    }
+    #mapBtn svg {
+      display: none;
+    }
+    .pill {
+      height: 33px;
+    }
+  }
+  @media (max-width: 370px) {
+    #toast {
+      font-size: 11px;
+      padding: 10px 12px;
+    }
+    #cabin {
+      bottom: calc(max(26vh, 157px) + 54px);
+    }
+    #visit {
+      top: 156px;
+    }
+    #mini {
+      width: 61px;
+      height: 61px;
+      left: 11px;
+      top: 75px;
+    }
+    #pin {
+      font-size: 11px;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #visit {
+      top: 18vh;
+      font-size: 19px;
+    }
+    #hint,
+    #toast {
+      bottom: 20vh;
+    }
+    #cabin {
+      bottom: calc(20vh + 45px);
+    }
+    #pin {
+      top: 17px;
+    }
+    #toast,
+    #hint {
+      max-width: calc(100vw - 282px);
+    }
+  }
+  #stepsFloor {
+    left: 3.4vw;
+    top: calc(5vh + 48px);
+    color: #fffef2;
+    text-shadow:
+      0 1px 4px #231206,
+      0 0 10px #221b0c7a;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  #stepsFloor div {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  #stepsFloor button {
+    height: 32px;
+    padding: 0 14px;
+    color: var(--ink);
+    text-shadow: none;
+  }
+  @media (max-width: 780px), (pointer: coarse) {
+    #stepsFloor {
+      top: max(calc(env(safe-area-inset-top) + 58px), 70px);
+      left: 17px;
+      font-size: 12px;
+    }
+    #stepsFloor div {
+      margin-top: 5px;
+    }
+    #stepsFloor button {
+      height: 32px;
+      padding: 0 10px;
+    }
+  }
+  @media (max-height: 460px) {
+    #stepsFloor {
+      top: 60px;
+    }
+  } /* The address book shares the travel chart's paper and ink. */
+  .bookTitle,
+  .balcony,
+  .regions,
+  .houseLabel,
+  .floors {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bookTitle {
+    margin-bottom: 15px;
+    gap: 22px;
+  }
+  .bookTitle h2,
+  .sheet.directory small {
+    margin-bottom: 0;
+  }
+  #toHouses {
+    height: 35px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+  #toHouses kbd {
+    box-shadow: none;
+    background: #ffffff1a;
+    border: 1px solid #ffffff38;
+    color: white;
+  }
+  #toChart {
+    color: var(--brown);
+    border-bottom: 1px solid var(--line);
+    padding: 4px;
+  }
+  .sheet.directory {
+    width: min(954px, 95vw);
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 28px;
+  }
+  .directory #content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .directory #content > :not(.addresses) {
+    flex: none;
+  }
+  .directory small {
+    margin-top: 2px;
+  }
+  @media (min-width: 891px) {
+    .addresses:has(> section:nth-child(2):last-child) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .directory .bookTitle {
+    margin: 8px 0 13px;
+  }
+  .balcony {
+    right: 76px;
+    top: 40px;
+    flex-direction: row-reverse;
+    font-size: 13px;
+    color: #795735;
+  }
+  .balcony button {
+    height: 36px;
+    box-shadow: none;
+  }
+  .regions {
+    flex: none;
+    gap: 6px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 13px;
+  }
+  .regions button {
+    padding: 6px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    background: transparent;
+  }
+  .regions button[aria-pressed="true"] {
+    background: #e5ecdd;
+    color: var(--jade);
+    font-weight: 600;
+  }
+  .regions button:hover,
+  .floors button:hover {
+    background: #e3ebdb;
+  }
+  .addresses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    min-height: 50px;
+    padding: 15px 6px 8px 1px;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #b7b49e transparent;
+  }
+  .addresses section {
+    padding: 15px 13px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fffffa8f;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 13px;
+  }
+  .houseLabel {
+    gap: 9px;
+  }
+  .houseLabel strong {
+    font: 600 17px var(--song);
+    letter-spacing: 0.04em;
+  }
+  .houseLabel svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.5;
+    color: #a36b38;
+  }
+  .houseLabel span {
+    margin-left: auto;
+    font-size: 11px;
+    color: #8b6643;
+  }
+  .floors {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .floors button {
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .floors span {
+    color: #927244;
+    font-size: 13px;
+  }
+  .floors button.signed {
+    background: #e5ecdd87;
+    border-color: #859c7a42;
+  }
+  .signed span,
+  .called svg {
+    color: var(--jade);
+  }
+  @media (max-width: 890px) {
+    .addresses {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 660px), (pointer: coarse) {
+    #toHouses kbd {
+      display: none;
+    }
+  }
+  @media (max-width: 725px) {
+    .sheet.directory {
+      padding: 15px 16px;
+    }
+    .balcony {
+      position: static;
+      flex-direction: row;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+    .balcony button {
+      font-size: 12px;
+      padding: 0 11px;
+    }
+    .directory .bookTitle {
+      margin: 5px 0 9px;
+    }
+    .bookTitle {
+      gap: 12px;
+    }
+    #toChart {
+      font-size: 12px;
+    }
+    .regions {
+      justify-content: space-between;
+      gap: 0;
+      padding-bottom: 7px;
+    }
+    .regions button {
+      padding: 6px;
+      font-size: 12px;
+    }
+    .addresses {
+      gap: 8px;
+      padding-top: 9px;
+    }
+    .addresses section {
+      padding: 11px;
+      gap: 9px;
+    }
+    .floors button {
+      min-height: 35px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 560px) {
+    .addresses {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-height: 500px) {
+    .sheet.directory {
+      padding: 12px 21px;
+    }
+    .directory small {
+      display: none;
+    }
+    .directory .bookTitle {
+      margin: 0 0 5px;
+    }
+    .balcony {
+      position: absolute;
+      top: 13px;
+      right: 67px;
+      flex-direction: row-reverse;
+    }
+    .balcony span {
+      display: none;
+    }
+    .balcony button {
+      height: 32px;
+    }
+    .regions {
+      justify-content: flex-start;
+      padding-bottom: 4px;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 480px) {
+    #toast,
+    #hint {
+      bottom: max(26vh, 182px);
+    }
+  }
+  @media (orientation: portrait) and (min-width: 481px) and (max-width: 780px) {
+    #toast,
+    #hint {
+      bottom: max(26vh, 194px);
+    }
+  }
+  @media (max-width: 360px) {
+    .balcony {
+      gap: 6px;
+    }
+    .balcony span {
+      font-size: 11px;
+    }
+    .regions button {
+      padding: 5px 4px;
+    }
+  }
+  #paperTools {
+    display: flex;
+    gap: 7px;
+  }
+  #paperTools button {
+    white-space: nowrap;
+  }
+  #closet svg {
+    color: #b25839;
+  }
+  #view[data-mode="first"] svg {
+    color: #bf653a;
+  }
+  #paperBox {
+    top: 50%;
+    right: 3.4vw;
+    transform: translateY(-50%);
+    background: linear-gradient(154deg, #fffdf5f7, #f7ebd9f7);
+    backdrop-filter: blur(19px);
+    box-shadow:
+      var(--shadow),
+      0 8px 50px #3b1d071f;
+    border: 1px solid #ffffffe6;
+    padding: 21px 24px 24px;
+    width: 348px;
+    max-height: calc(100dvh - 164px);
+    border-radius: 22px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    z-index: 3;
+  }
+  #paperBox h2 {
+    margin: 0;
+    font: 700 24px var(--song);
+    letter-spacing: 0.08em;
+  }
+  #paperBox .row {
+    justify-content: flex-start;
+  }
+  #paperBox .row small {
+    margin-right: auto;
+    color: #845435;
+    letter-spacing: 0.11em;
+  }
+  #paperBox .row button {
+    font-size: 12px;
+    color: var(--jade);
+  }
+  #paperBox #backToSea {
+    border-radius: 50%;
+    width: 29px;
+    height: 29px;
+    background: #67471d0d;
+    flex: none;
+    font-size: 18px;
+  }
+  #paperBox hr {
+    margin: 17px 0 13px;
+    border: 0;
+    border-top: 1px dashed #a5774e60;
+  }
+  #parts {
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    margin: 16px 0 10px;
+  }
+  #parts button {
+    flex: 1;
+    padding: 4px 0;
+    border-radius: 15px;
+    font-size: 12px;
+  }
+  #patterns,
+  #motions {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #patterns button,
+  #motions button {
+    font-size: 12px;
+    height: 39px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff72;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  #patterns button::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    background: linear-gradient(45deg, #0002 50%, transparent 51%), var(--swatch);
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px #2410000a;
+  }
+  #patterns button[aria-pressed="true"] {
+    border-color: var(--jade);
+    background: #e5eddf;
+    font-weight: 600;
+  }
+  #motions {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 11px;
+    counter-reset: action;
+  }
+  #motions button {
+    counter-increment: action;
+    height: 52px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  #motions button::before {
+    content: "0" counter(action);
+    font:
+      italic bold 12px Georgia,
+      serif;
+    letter-spacing: 0.09em;
+    opacity: 0.64;
+    color: var(--brown);
+  }
+  #paperBox button:hover {
+    background-color: #eddfc9;
+  }
+  #parts button[aria-pressed="true"],
+  #motions button[aria-pressed="true"] {
+    background: var(--jade);
+    color: #fffdf6;
+  }
+  #motions button[aria-pressed="true"]::before {
+    color: #ffd892;
+  }
+  #paperBox b {
+    font: 700 17px var(--song);
+    letter-spacing: 0.1em;
+  }
+  body.dressing :is(#dots, #toast, #visit, #hint, #takeoff, #stepsFloor, #mini, #pin, #touch, footer) {
+    display: none !important;
+  }
+  @media (max-width: 1080px) {
+    #paperTools button {
+      width: 42px;
+      padding: 0;
+      justify-content: center;
+    }
+    #paperTools span {
+      display: none;
+    }
+  }
+  @media (max-width: 780px), (pointer: coarse) {
+    #paperTools {
+      position: fixed;
+      top: max(calc(env(safe-area-inset-top) + 58px), 70px);
+      right: 4vw;
+      gap: 5px;
+    }
+    #paperTools button {
+      width: auto;
+      height: 34px;
+      border-radius: 24px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+    #paperTools span {
+      display: inline;
+    }
+    #paperTools svg {
+      height: 15px;
+      width: 15px;
+    }
+  }
+  @media (orientation: portrait) {
+    #paperBox {
+      top: auto;
+      right: auto;
+      left: 50%;
+      bottom: max(15px, env(safe-area-inset-bottom));
+      width: min(94vw, 447px);
+      transform: translateX(-50%);
+      max-height: 48dvh;
+      padding: 15px 18px 16px;
+    }
+    #paperBox h2 {
+      font-size: 20px;
+    }
+    #parts {
+      margin: 10px 0 6px;
+    }
+    #paperBox hr {
+      margin: 11px 0;
+    }
+    #motions {
+      margin-top: 6px;
+    }
+    #motions button {
+      height: 42px;
+    }
+    #patterns button {
+      height: 34px;
+    }
+  }
+  @media (max-width: 370px) {
+    #paperBox {
+      padding: 12px 11px;
+    }
+    #patterns button {
+      font-size: 11px;
+    }
+    #paperTools button {
+      width: 34px;
+      padding: 0;
+    }
+    #paperTools span {
+      display: none;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 610px) {
+    #paperBox {
+      top: 60px;
+      transform: none;
+      max-height: calc(100dvh - 70px);
+      width: min(46vw, 340px);
+      padding: 14px;
+    }
+    #paperBox h2 {
+      font-size: 17px;
+    }
+    #parts {
+      margin: 5px 0;
+    }
+    #paperBox hr {
+      margin: 8px 0;
+    }
+    #motions {
+      margin-top: 6px;
+    }
+    #motions button,
+    #patterns button {
+      height: 33px;
+    }
+    #motions button::before {
+      display: none;
+    }
+    .dressing #paperTools {
+      display: none;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 600px) {
+    body.roaming #hint,
+    body.roaming #toast {
+      bottom: calc(4vh + 55px);
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 780px) {
+    body.roaming #hint,
+    body.roaming #toast {
+      bottom: max(17vh, 107px);
+      max-width: calc(100vw - 148px);
+      font-size: 12px;
+      line-height: 1.36;
+      padding: 9px 12px;
+    }
+  }
+</style>
+<body>
+<div id="eyepiece" class="ui" aria-hidden="true"></div>
+<div id="veil" class="ui"></div>
+<div id="dots" class="ui"></div>
+<header class="ui">
+<div class="brand"><h1>听鲸邮局</h1><span id="place">风屿群岛</span></div>
+<div class="tools">
+<div id="paperTools"><button id="view" class="pill" aria-label="切换人称"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5 20v-1a7 6 0 0 1 14 0v1M3 9V4h4m10 0h4v5"/></svg><span>第三人称</span></button>
+<button id="closet" class="pill" title="纸人行囊 · X" aria-label="纸人行囊" aria-expanded="false" aria-controls="paperBox"><svg viewBox="0 0 24 24"><path d="M7 7V5Q7 3 9 3h6q2 0 2 2v2M4 7h16q2 0 2 2l-1 10q0 2-2 2H5q-2 0-2-2L2 9q0-2 2-2ZM2 10l10 5 10-5"/><rect fill="currentColor" x="11" y="13" width="2" height="4" rx="1"/></svg><span>行囊</span></button></div>
+<div style="position:relative"><button id="timeBtn" class="pill" aria-label="切换时段"><i class="dot"></i><span>午后</span><span class="arr">⌄</span></button><div id="times" hidden></div></div>
+<button id="music" class="icon" title="声音" aria-label="打开声音"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg></button>
+<button id="guide" class="icon" title="漫游指南" aria-label="漫游指南"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg></button>
+<button id="mapBtn" class="pill solid"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>海图</button></div>
+</header>
+<section id="paperBox" class="ui" aria-label="纸人行囊" hidden>
+<div class="row"><h2 id="suitName">风邮差</h2><small>纸人行囊</small><button id="showBack">看背面</button><button id="backToSea" title="收起行囊 · X" aria-label="收起行囊">×</button></div>
+<div id="parts" role="group" aria-label="换装部位"></div><div id="patterns" role="group" aria-label="装扮"></div><hr>
+<div class="row"><b>旅途动作</b><small>任选一个试试</small></div><div id="motions" role="group" aria-label="动作"></div>
+</section>
+<div id="stepsFloor" class="ui" hidden><span id="levelName"></span><div><button id="upstairs" class="pill" aria-label="上楼">↑ 上楼</button><button id="downstairs" class="pill" aria-label="下楼">↓ 下楼</button></div></div>
+<button id="mini" class="ui" aria-label="打开群岛海图" hidden><canvas id="radar" width="218" height="218"></canvas></button>
+<div id="visit" hidden></div><div id="toast" hidden></div><div class="ui" id="pin" hidden></div>
+<button id="cabin" class="ui pill" hidden></button>
+<button id="hint" class="ui" hidden></button>
+<footer class="ui">
+<div class="keys"><span><kbd>WASD</kbd> 移动</span><span>拖动环顾</span><span class="keysoft"><kbd>Shift</kbd> 加速</span><span id="moveText"><kbd>空格</kbd> 跳跃</span><span class="keysoft"><kbd>H</kbd> 隐藏界面</span></div>
+<div class="controls"><button id="home" class="pill" hidden>回邮局</button><button id="takeoff" class="pill warm">飞出窗外 ↗</button><button id="fly" class="pill solid">自由飞行 <span class="desktop">F</span></button></div>
+</footer>
+<div id="touch" class="ui"><div id="joy"><b></b></div><div id="move"><button class="icon" id="plus">↑</button><button class="icon" id="minus" hidden>↓</button><button class="icon" id="boost">快</button></div></div>
+<button class="icon" id="restore" aria-label="显示界面">☰</button>
+<div id="modal" hidden><div class="sheet" role="dialog" aria-modal="true"><button id="close" class="icon" aria-label="关闭">×</button><div id="content"></div></div></div>
+<div id="boot" role="status">
+<svg viewBox="0 0 194 113" fill="none" aria-hidden="true">
+ <g stroke="#bd9350" stroke-width="1.2">
+  <circle cx="96" cy="64" r="42" stroke-dasharray="187 140" transform="rotate(135 96 64)" opacity=".55"/>
+  <path d="M91 12l4.5-2L97 2l2 8 4 2-4 2-2 8-2-8z" fill="#bb914b"/>
+  <path d="M27 41l1.4-5 1.3 5 3 1-3 1.2-1.3 5-1.4-5-2.6-1.2zM150 27l1.4-5 1.3 5 3 1-3 1.2-1.3 5-1.4-5-2.6-1.2z"/>
+ </g>
+ <g class="whale">
+  <path fill="#29635a" d="M37 69C37 40 68 42 96 58c14 8 39 7 42-11-8-2-15-10-15-17 12-1 18 4 21 10 6-7 14-8 23-4-4 7-12 12-21 12-3 23-28 42-65 42-23 0-44-7-44-21Z"/>
+  <path fill="#e4c893" d="M38 72c25 9 50 13 78 10-27 14-71 6-78-10Z"/>
+  <path fill="#24544d" d="M74 72c6 0 19 6 27 17-12 5-31-5-27-17Z"/>
+  <circle cx="55" cy="64" r="2" fill="#fffcde"/>
+  <path stroke="#bb8744" stroke-width="2" stroke-linecap="round" d="M61 41c0-4-5-10-12-9m15 8c0-8 4-13 9-15"/>
+  <g transform="translate(83,32) rotate(15)"><rect width="28" height="18" rx="1" fill="#fcf0d4" stroke="#b1843d" stroke-width="1.4"/><path d="M1 1l13 10L27 1M1 17l9-8m8 0 9 8" stroke="#b1843d" stroke-width="1.4"/><circle cx="14" cy="11" r="2.4" fill="#ad4432"/></g>
+ </g>
+ <path class="ripple" stroke="#b98c4a" stroke-linecap="round" stroke-width="1.2" d="M10 91q9 5 18 0t18 0t18 0m54 0q9 5 18 0t18 0t18 0t18 0M35 101q9 4 18 0t18 0t18 0t18 0t18 0t18 0t18 0" />
+</svg>
+听鲸邮局<small>WHALE POST</small><i class="loadline"></i><span id="waitText">正在展开海图</span></div>
+<script>
+    const library = [],
+      loader = document.getElementById("boot"),
+      caption = document.getElementById("waitText"),
+      partsFor = (i) => (library[i] ??= []);
+    let loaded = 0,
+      amount = 0,
+      failed = false;
+    function stage(p, text) {
+      if (failed) return;
+      if (p > amount) loader.style.setProperty("--loaded", (amount = p));
+      if (text) caption.textContent = text;
+    }
+    function value(i) {
+      const v = library[i];
+      library[i] = null;
+      return v.join("");
+    }
+    function takeBlock(i, j, s, n) {
+      const v = partsFor(i);
+      v[j] = s;
+      v.remaining = (v.remaining ?? n) - 1;
+      if (!v.remaining) v.deliver?.(value(i));
+    }
+    function packet(i) {
+      const v = partsFor(i);
+      return v.remaining === 0
+        ? Promise.resolve(value(i))
+        : new Promise((fn) => {
+            v.deliver = fn;
+          });
+    }
+    const missingFiles = "请将「群岛资源」文件夹和游戏放在同一目录，确认文件齐全后重新打开。";
+    function failure(e) {
+      if (failed) return;
+      failed = true;
+      console.error(e);
+      caption.textContent = e?.asset
+        ? missingFiles
+        : "场景未能载入，请用支持 WebGL 2 的浏览器打开，并确认已启用硬件加速。";
+    }
+    async function load(paths, background) {
+      const script = (url) =>
+        new Promise((resolve, reject) => {
+          const tag = document.createElement("script");
+          tag.onload = () => {
+            tag.remove();
+            resolve();
+          };
+          tag.onerror = () => {
+            tag.remove();
+            reject(Object.assign(new Error("无法读取 " + url), { asset: url }));
+          };
+          tag.src = url;
+          document.head.append(tag);
+        });
+      if (!background) return Promise.all(paths.map(script));
+      for (const url of paths) {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        await script(url);
+      }
+    }
+    window.addEventListener(
+      "error",
+      (e) => {
+        if (!loader.hidden) failure(e.error || e);
+      },
+      { once: true }
+    );
+  </script>
+  <script id="kit">/*KIT*/</script>
+  <script>/*APP*/</script>
+</body>
+</html>

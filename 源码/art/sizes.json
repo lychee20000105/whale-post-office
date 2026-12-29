@@ -1,0 +1,135 @@
+{
+  "art/52.rgba.zst": [
+    3072,
+    3584
+  ],
+  "bake/houses/folios.rgba.zst": [
+    3072,
+    2749
+  ],
+  "art/54.rgba.zst": [
+    2048,
+    2048
+  ],
+  "art/clay-d.rgba.zst": [
+    256,
+    256
+  ],
+  "art/clay-n.rgba.zst": [
+    256,
+    256
+  ],
+  "art/clay-r.rgba.zst": [
+    256,
+    256
+  ],
+  "art/cloud.rgba.zst": [
+    512,
+    512
+  ],
+  "art/enamel-d.rgba.zst": [
+    512,
+    512
+  ],
+  "art/enamel-n.rgba.zst": [
+    512,
+    512
+  ],
+  "art/enamel-r.rgba.zst": [
+    512,
+    512
+  ],
+  "art/hemp-d.rgba.zst": [
+    256,
+    256
+  ],
+  "art/hemp-n.rgba.zst": [
+    256,
+    256
+  ],
+  "art/hemp-r.rgba.zst": [
+    256,
+    256
+  ],
+  "art/leaf-d.rgba.zst": [
+    256,
+    256
+  ],
+  "art/leaf-n.rgba.zst": [
+    256,
+    256
+  ],
+  "art/leaf-r.rgba.zst": [
+    256,
+    256
+  ],
+  "art/metal-d.rgba.zst": [
+    512,
+    512
+  ],
+  "art/metal-n.rgba.zst": [
+    512,
+    512
+  ],
+  "art/metal-r.rgba.zst": [
+    512,
+    512
+  ],
+  "art/paving-d.rgba.zst": [
+    1024,
+    1024
+  ],
+  "art/paving-n.rgba.zst": [
+    1024,
+    1024
+  ],
+  "art/paving-r.rgba.zst": [
+    1024,
+    1024
+  ],
+  "art/pollen-d.rgba.zst": [
+    128,
+    128
+  ],
+  "art/pollen-n.rgba.zst": [
+    128,
+    128
+  ],
+  "art/pollen-r.rgba.zst": [
+    128,
+    128
+  ],
+  "art/pulp-d.rgba.zst": [
+    512,
+    512
+  ],
+  "art/pulp-n.rgba.zst": [
+    512,
+    512
+  ],
+  "art/pulp-r.rgba.zst": [
+    512,
+    512
+  ],
+  "art/tile-d.rgba.zst": [
+    512,
+    512
+  ],
+  "art/tile-n.rgba.zst": [
+    512,
+    512
+  ],
+  "art/tile-r.rgba.zst": [
+    512,
+    512
+  ],
+  "art/floor.rgba.zst": [
+    2560,
+    1920
+  ],
+  "art/plaster.rgba.zst": [
+    256,
+    256,
+    15
+  ]
+}

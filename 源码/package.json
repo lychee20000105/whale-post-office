@@ -1,0 +1,23 @@
+{
+  "name": "cetus-archipelago",
+  "version": "1.0.0",
+  "private": true,
+  "description": "风屿群岛 · 听鲸邮局，离线 Three.js 互动世界",
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "size": "node size.cjs"
+  },
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "fzstd": "0.1.1",
+    "three": "0.174.0",
+    "zstddec": "0.3.4"
+  },
+  "devDependencies": {
+    "acorn": "8.14.1",
+    "acorn-walk": "8.3.4",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.0"
+  }
+}
